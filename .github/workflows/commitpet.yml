@@ -4,7 +4,10 @@ on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
-  push:
+
+concurrency:
+  group: commitpet
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -21,4 +24,4 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add -A
-          git diff --cached --quiet || (git commit -m "Update CommitPet" && git push)
+          git diff --cached --quiet || (git commit -m "Update CommitPet" && git pull --rebase origin main && git push)
