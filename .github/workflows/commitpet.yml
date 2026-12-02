@@ -1,0 +1,24 @@
+name: Generate CommitPet
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hasheramin5-cyber/CommitPet@v1
+        with:
+          user_name: hasheramin5-cyber
+      - name: Commit and push generated SVG
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update CommitPet" && git push)
